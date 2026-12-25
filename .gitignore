@@ -1,0 +1,22 @@
+# Secrets never belong in this repository
+secrets/
+*.pem
+*.key
+
+# Large/private images, APKs and logs
+*.img
+*.zip
+*.apk
+*.tar
+*.tar.gz
+*.tgz
+logs/
+*.log
+
+# Local scratch
+*.tmp
+*.bak
+__pycache__/
+*.pyc
+.venv/
+venv/

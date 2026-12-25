@@ -1,0 +1,37 @@
+Device: vivo X6Plus A (PD1515A)
+Build: PD1515A_A_1.21.1
+Android: 5.0.2
+Kernel: 3.10.49-perf-g536e3521e
+Boot marker: androidboot.testmarker=9
+
+$ adb shell getprop ro.build.fingerprint
+vivo/PD1515A/PD1515A:5.0.2/LRX22G/compiler03081301:user/release-keys
+
+$ adb shell getenforce
+Permissive
+
+$ adb shell su -c id
+uid=0(root) gid=0(root) groups=2000(shell) context=u:r:shell:s0
+
+$ adb shell su -v
+2.82:SUPERSU
+
+$ adb shell su -V
+282
+
+$ adb shell 'echo id | su'
+uid=0(root) gid=0(root) groups=2000(shell) context=u:r:shell:s0
+
+$ adb shell 'su -c "echo hello > /data/local/tmp/root_after_reboot"'
+# exit code 0
+
+MT Manager 2.9.4:
+- package: bin.mt.plus
+- versionName: 2.9.4 (versionCode 20120400)
+- launched /data/data/bin.mt.plus/files/mtio as root UID 0
+- displayed the root filesystem and file lists
+
+Notes:
+- `su -c` is the verified path.
+- The interactive shim supports line-by-line input but does not preserve shell state.
+- SuperSU 2.82 may display an "SU binary needs update" dialog; do not update it in the current image.

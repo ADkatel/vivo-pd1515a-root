@@ -1,0 +1,5 @@
+# Required only by tools/build_bind_test.py (abstract-socket experiment).
+keystone-engine
+# Optional, used by other reverse-engineering scripts on the research machine:
+# capstone
+# pyelftools
