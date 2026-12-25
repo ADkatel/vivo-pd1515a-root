@@ -1,0 +1,37 @@
+设备：vivo X6Plus A (PD1515A)
+版本：PD1515A_A_1.21.1
+Android：5.0.2
+内核：3.10.49-perf-g536e3521e
+Boot 标记：androidboot.testmarker=9
+
+$ adb shell getprop ro.build.fingerprint
+vivo/PD1515A/PD1515A:5.0.2/LRX22G/compiler03081301:user/release-keys
+
+$ adb shell getenforce
+Permissive
+
+$ adb shell su -c id
+uid=0(root) gid=0(root) groups=2000(shell) context=u:r:shell:s0
+
+$ adb shell su -v
+2.82:SUPERSU
+
+$ adb shell su -V
+282
+
+$ adb shell 'echo id | su'
+uid=0(root) gid=0(root) groups=2000(shell) context=u:r:shell:s0
+
+$ adb shell 'su -c "echo hello > /data/local/tmp/root_after_reboot"'
+# 退出码 0
+
+MT 管理器 2.9.4：
+- 包名：bin.mt.plus
+- versionName：2.9.4（versionCode 20120400）
+- 以 root UID 0 启动 /data/data/bin.mt.plus/files/mtio
+- 能显示根目录和文件列表
+
+说明：
+- 已验证的路径是 `su -c`。
+- 交互式 shim 支持逐行输入，但不会保留 shell 状态。
+- SuperSU 2.82 可能弹出“SU 二进制文件需要更新”的提示；当前镜像请勿更新。
